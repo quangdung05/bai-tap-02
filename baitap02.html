@@ -1,0 +1,218 @@
+import { ArrowRight } from 'lucide-react';
+import { Navigation } from './components/Navigation';
+import { ProductCard } from './components/ProductCard';
+import { Button } from './components/ui/button';
+
+export default function App() {
+  const featuredProducts = [
+    {
+      id: 1,
+      image: 'https://images.unsplash.com/photo-1765175095955-d4c8b4b45a5d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBzbmVha2VycyUyMHdoaXRlJTIwYmFja2dyb3VuZHxlbnwxfHx8fDE3NzMzOTA2MzV8MA&ixlib=rb-4.1.0&q=80&w=1080',
+      name: 'Air Max Pulse',
+      category: "Men's Shoes",
+      price: 149,
+      isNew: true,
+    },
+    {
+      id: 2,
+      image: 'https://images.unsplash.com/photo-1761575074217-f6049a1cb0df?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxhdGhsZXRpYyUyMHJ1bm5pbmclMjBzaG9lcyUyMHByb2R1Y3R8ZW58MXx8fHwxNzczNDkxMDYzfDA&ixlib=rb-4.1.0&q=80&w=1080',
+      name: 'React Infinity Run',
+      category: "Women's Running",
+      price: 129,
+      isNew: false,
+    },
+    {
+      id: 3,
+      image: 'https://images.unsplash.com/photo-1631984564919-1f6b2313a71c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjb2xvcmZ1bCUyMGJhc2tldGJhbGwlMjBzbmVha2Vyc3xlbnwxfHx8fDE3NzM0OTEwNjN8MA&ixlib=rb-4.1.0&q=80&w=1080',
+      name: 'Court Vision Mid',
+      category: "Basketball Shoes",
+      price: 99,
+      isNew: true,
+    },
+    {
+      id: 4,
+      image: 'https://images.unsplash.com/photo-1771874621249-e188866fe1d3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxzbmVha2VyJTIwY29sbGVjdGlvbiUyMGRpc3BsYXl8ZW58MXx8fHwxNzczNDA0Njg3fDA&ixlib=rb-4.1.0&q=80&w=1080',
+      name: 'Blazer Low Platform',
+      category: "Women's Lifestyle",
+      price: 119,
+      isNew: false,
+    },
+  ];
+
+  return (
+    <div className="min-h-screen bg-white">
+      <Navigation />
+      
+      {/* Hero Section */}
+      <section className="relative h-[600px] mt-16 bg-gray-50">
+        <div className="absolute inset-0">
+          <img 
+            src="https://images.unsplash.com/photo-1591075858368-63310d640be2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxwZXJzb24lMjB3ZWFyaW5nJTIwc3R5bGlzaCUyMHNuZWFrZXJzfGVufDF8fHx8MTc3MzQ5MTA2NHww&ixlib=rb-4.1.0&q=80&w=1080"
+            alt="Hero"
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/60 to-black/20" />
+        </div>
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center">
+          <div className="max-w-2xl text-white">
+            <h1 className="text-5xl md:text-6xl font-bold mb-4">
+              Step Into Style
+            </h1>
+            <p className="text-xl md:text-2xl mb-8 text-gray-100">
+              Discover the latest collection of premium sneakers designed for performance and style.
+            </p>
+            <div className="flex flex-wrap gap-4">
+              <Button size="lg" className="bg-white text-black hover:bg-gray-100">
+                Shop Now
+                <ArrowRight className="ml-2 h-5 w-5" />
+              </Button>
+              <Button size="lg" variant="outline" className="border-white text-white hover:bg-white/10">
+                Explore Collection
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Featured Products */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div className="flex items-center justify-between mb-8">
+          <h2 className="text-3xl font-bold">Featured Products</h2>
+          <Button variant="ghost">
+            View All
+            <ArrowRight className="ml-2 h-4 w-4" />
+          </Button>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          {featuredProducts.map((product) => (
+            <ProductCard key={product.id} {...product} />
+          ))}
+        </div>
+      </section>
+
+      {/* Promotional Banner */}
+      <section className="bg-black text-white py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="text-4xl md:text-5xl font-bold mb-4">
+            Limited Edition Drop
+          </h2>
+          <p className="text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
+            Exclusive sneakers available for a limited time. Don't miss your chance to own the latest trends.
+          </p>
+          <Button size="lg" className="bg-white text-black hover:bg-gray-100">
+            Get Notified
+          </Button>
+        </div>
+      </section>
+
+      {/* Categories */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <h2 className="text-3xl font-bold mb-8">Shop by Category</h2>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {['Running', 'Basketball', 'Lifestyle'].map((category, index) => (
+            <div 
+              key={category}
+              className="relative h-64 rounded-lg overflow-hidden group cursor-pointer"
+            >
+              <div className="absolute inset-0 bg-gray-200" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
+              <div className="absolute bottom-6 left-6">
+                <h3 className="text-2xl font-bold text-white mb-2">{category}</h3>
+                <p className="text-white/90 flex items-center gap-2">
+                  Shop Now
+                  <ArrowRight className="h-4 w-4" />
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* About Us Section */}
+      <section className="bg-gray-50 py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div>
+              <h2 className="text-4xl font-bold mb-6">About STRIDE</h2>
+              <p className="text-lg text-gray-600 mb-6">
+                Since 2010, STRIDE has been at the forefront of sneaker culture, bringing you the most 
+                coveted and exclusive footwear from around the globe. We're more than just a store – 
+                we're a community of sneaker enthusiasts who live and breathe style.
+              </p>
+              <p className="text-lg text-gray-600 mb-6">
+                Our mission is to provide authentic, premium sneakers that help you express your unique 
+                personality and elevate your everyday look. From limited edition drops to timeless classics, 
+                we curate only the best for our customers.
+              </p>
+              <div className="grid grid-cols-3 gap-6 mt-8">
+                <div>
+                  <div className="text-3xl font-bold mb-2">500K+</div>
+                  <div className="text-gray-600">Happy Customers</div>
+                </div>
+                <div>
+                  <div className="text-3xl font-bold mb-2">1000+</div>
+                  <div className="text-gray-600">Sneaker Models</div>
+                </div>
+                <div>
+                  <div className="text-3xl font-bold mb-2">50+</div>
+                  <div className="text-gray-600">Brand Partners</div>
+                </div>
+              </div>
+            </div>
+            <div className="relative h-96 lg:h-full min-h-[400px] rounded-lg overflow-hidden">
+              <img 
+                src="https://images.unsplash.com/photo-1679284392448-e0812fbe3e8b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxzbmVha2VyJTIwZGVzaWduJTIwd29ya3Nob3AlMjB0ZWFtfGVufDF8fHx8MTc3MzQ5MTQ4N3ww&ixlib=rb-4.1.0&q=80&w=1080"
+                alt="About STRIDE"
+                className="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-gray-900 text-white py-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+            <div>
+              <h3 className="font-bold text-xl mb-4">STRIDE</h3>
+              <p className="text-gray-400">
+                Premium sneakers for every lifestyle.
+              </p>
+            </div>
+            <div>
+              <h4 className="font-semibold mb-4">Shop</h4>
+              <ul className="space-y-2 text-gray-400">
+                <li><a href="#" className="hover:text-white transition">New Releases</a></li>
+                <li><a href="#" className="hover:text-white transition">Men</a></li>
+                <li><a href="#" className="hover:text-white transition">Women</a></li>
+                <li><a href="#" className="hover:text-white transition">Sale</a></li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="font-semibold mb-4">Support</h4>
+              <ul className="space-y-2 text-gray-400">
+                <li><a href="#" className="hover:text-white transition">Contact Us</a></li>
+                <li><a href="#" className="hover:text-white transition">Shipping</a></li>
+                <li><a href="#" className="hover:text-white transition">Returns</a></li>
+                <li><a href="#" className="hover:text-white transition">FAQ</a></li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="font-semibold mb-4">Company</h4>
+              <ul className="space-y-2 text-gray-400">
+                <li><a href="#" className="hover:text-white transition">About Us</a></li>
+                <li><a href="#" className="hover:text-white transition">Careers</a></li>
+                <li><a href="#" className="hover:text-white transition">Sustainability</a></li>
+                <li><a href="#" className="hover:text-white transition">Privacy</a></li>
+              </ul>
+            </div>
+          </div>
+          <div className="border-t border-gray-800 pt-8 text-center text-gray-400">
+            <p>&copy; 2026 STRIDE. All rights reserved.</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
